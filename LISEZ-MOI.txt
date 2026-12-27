@@ -1,0 +1,23 @@
+CORRECT SCORE STATS — PROJET APK ANDROID
+
+Ce dossier contient le projet source préparé pour construire une APK Android.
+L'APK n'est pas encore compilée : la compilation Android doit être exécutée sur GitHub Actions.
+
+ÉTAPES DEPUIS UN TÉLÉPHONE ANDROID
+1. Ouvrir https://github.com et créer un compte ou se connecter.
+2. Créer un nouveau dépôt (repository), par exemple correct-score-stats.
+3. Envoyer tous les fichiers et dossiers de cette archive dans le dépôt, en conservant
+   notamment le dossier .github/workflows.
+4. Ouvrir l'onglet Actions du dépôt.
+5. Choisir « Construire Correct Score Stats APK », puis « Run workflow ».
+6. Attendre la fin du travail (le premier build peut prendre plusieurs minutes).
+7. Dans le résultat du workflow, télécharger l'artefact « Correct-Score-Stats-APK ».
+8. Extraire le ZIP téléchargé, puis installer le fichier .apk sur le téléphone.
+
+IMPORTANT
+- Le téléphone doit autoriser l'installation d'applications provenant de cette source.
+- L'application a besoin d'Internet pour récupérer le programme et les résultats.
+- Les prédictions restent des estimations statistiques, pas des garanties de gain.
+- Le code administrateur par défaut de la page reste 1234 : change-le après installation.
+- Ce projet est une première enveloppe Android. Le build GitHub est nécessaire pour vérifier
+  la compatibilité exacte avec l'appareil et les versions Android.
