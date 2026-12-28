@@ -11,6 +11,7 @@ fullscreen = 0
 android.permissions = INTERNET,ACCESS_NETWORK_STATE
 android.api = 35
 android.minapi = 23
+android.skip_update = True
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
 android.enable_androidx = True
