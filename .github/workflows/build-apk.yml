@@ -40,7 +40,9 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Construire APK Android
-        run: buildozer -v android debug
+        run: |
+          echo 'pip==25.3' > "$RUNNER_TEMP/pip-constraints.txt"
+          PIP_CONSTRAINT="$RUNNER_TEMP/pip-constraints.txt" buildozer -v android debug
 
       - name: Publier APK
         uses: actions/upload-artifact@v4
