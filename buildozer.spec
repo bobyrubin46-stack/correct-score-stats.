@@ -9,6 +9,7 @@ requirements = python3,kivy,pyjnius
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET,ACCESS_NETWORK_STATE
+android.extra_manifest_application_arguments = android:usesCleartextTraffic="true"
 android.api = 35
 android.minapi = 24
 android.skip_update = True

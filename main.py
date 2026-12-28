@@ -5,6 +5,7 @@ from http.server import HTTPServer
 from kivy.app import App
 from kivy.clock import Clock
 from jnius import autoclass
+from android.runnable import run_on_ui_thread
 
 import app_server
 
@@ -20,10 +21,12 @@ class CorrectScoreApp(App):
         self.server_thread.start()
         Clock.schedule_once(self.open_webview, 1)
 
+    @run_on_ui_thread
     def open_webview(self, _dt):
         PythonActivity = autoclass('org.kivy.android.PythonActivity')
         WebView = autoclass('android.webkit.WebView')
         WebViewClient = autoclass('android.webkit.WebViewClient')
+        LayoutParams = autoclass('android.view.ViewGroup$LayoutParams')
         activity = PythonActivity.mActivity
         webview = WebView(activity)
         settings = webview.getSettings()
@@ -31,7 +34,7 @@ class CorrectScoreApp(App):
         settings.setDomStorageEnabled(True)
         settings.setDatabaseEnabled(True)
         webview.setWebViewClient(WebViewClient())
-        activity.setContentView(webview)
+        PythonActivity.getLayout().addView(webview, LayoutParams(-1, -1))
         webview.loadUrl('http://127.0.0.1:8000')
         self.webview = webview
 
